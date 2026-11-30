@@ -15,9 +15,12 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     SEED_VC_REF=${SEED_VC_REF} \
     PYTHONPATH=/app
 
-RUN apt-get update && apt-get install -y --no-install-recommends git ffmpeg libsndfile1 \
+RUN sed -i 's|http://deb.debian.org/debian|http://mirrors.kernel.org/debian|g' /etc/apt/sources.list.d/debian.sources \
+ || sed -i 's|http://deb.debian.org/debian|http://mirrors.kernel.org/debian|g' /etc/apt/sources.list \
+ && apt-get update \
+ && apt-get install -y --no-install-recommends git ffmpeg libsndfile1 \
  && rm -rf /var/lib/apt/lists/*
-
+ 
 RUN git clone https://github.com/Plachtaa/seed-vc.git ${SEED_VC_HOME} \
  && git -C ${SEED_VC_HOME} checkout --quiet ${SEED_VC_REF}
 
